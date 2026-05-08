@@ -74,12 +74,14 @@ print("Axis0 Encoder and Lockin configuration saved.")
 print("\n[STEP 4/5] Configuring Axis0 Controller parameters...")
 odrv0.axis0.controller.config.control_mode = ControlMode.POSITION_CONTROL
 
-odrv0.axis0.controller.config.vel_limit = 50.0
+odrv0.axis0.controller.config.vel_limit = 40.0
 # odrv0.axis0.controller.config.pos_gain = 50.0
-odrv0.axis0.controller.config.pos_gain = 20.0                               # 70
+odrv0.axis0.encoder.config.bandwidth = 200
+odrv0.axis0.controller.config.pos_gain = 40.0                               # 70
 # odrv0.axis0.controller.config.vel_gain = 0.1
-odrv0.axis0.controller.config.vel_gain = 0.03                                # 0.08
-odrv0.axis0.controller.config.vel_integrator_gain = 0.0
+odrv0.axis0.controller.config.vel_gain = 0.135                                # 0.08
+odrv0.axis0.controller.config.vel_integrator_gain = 0.004
+odrv0.axis0.motor.config.torque_constant = 0.092 
 
 
 # Trap_traj (trapezoidal trajectory) settings
